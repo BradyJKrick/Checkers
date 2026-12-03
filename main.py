@@ -62,10 +62,20 @@ def welcome_page(state: State) -> Page:
             Header("Welcome to Checkers!"),
             welcome_section,
             picture_section,
-            Button("Start Game!", "index"),
+            "Choose which color starts:",
+            SelectBox('starting_color',["Red","Black"],"Red"),
+            "\n",
+            Button("Start Game!", "start_game"),
             Button("How to Play", "scoring_page"),
         ],
     )
+
+@route
+def start_game(state: State, starting_color: str) -> Page:
+    state.color_turn = starting_color
+    state.current_page = 'game_page'
+    state.favored_color = 'Red'
+    return index(state)
 
 @route
 def scoring_page(state: State) -> Page:
