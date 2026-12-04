@@ -3,6 +3,15 @@ from drafter import *
 from dataclasses import dataclass
 from typing import Optional
 
+add_website_css("body", "background-color: #A47750;")
+add_website_css("#drafter-body-- button",
+    """
+    background-color: #D9C6A3;
+    color: black;
+    border-radius: 8px;
+    """)
+
+
 set_website_title("Checkers")
 set_site_information(
     author="Brady Krick",
