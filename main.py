@@ -11,7 +11,6 @@ add_website_css("#drafter-body-- button",
     border-radius: 8px;
     """)
 
-
 set_website_title("Checkers")
 set_site_information(
     author="Brady Krick",
@@ -103,7 +102,10 @@ def scoring_page(state: State) -> Page:
         [
             Header("How to Play: "),
             rules_section,
-            Button("Start Game!", "index"),
+            "\nChoose which color goes first:",
+            SelectBox("starting_color", ["Red", "Black"], "Red"),
+            '\n',
+            Button("Start Game", "start_game"),
             Button("Different Types of Checkers","american_checkers"),
         ],
     )
@@ -131,7 +133,10 @@ def american_checkers(state: State) -> Page:
     other_buttons = Div([
         Button("How to Play", "scoring_page"),
         '\n',
-        Button("Start Game!","index")
+        "Choose which color goes first:",
+        SelectBox("starting_color", ["Red", "Black"], "Red"),
+        '\n',
+        Button("Start Game", "start_game")
     ], text_align="left")
     return Page(
         state,
@@ -166,7 +171,10 @@ def international(state: State) -> Page:
     other_buttons = Div([
         Button("How to Play", "scoring_page"),
         '\n',
-        Button("Start Game!","index")
+        "Choose which color goes first:",
+        SelectBox("starting_color", ["Red", "Black"], "Red"),
+        '\n',
+        Button("Start Game", "start_game")
     ], text_align="left")
     return Page(
         state,
@@ -202,7 +210,10 @@ def russian_checkers(state: State) -> Page:
     other_buttons = Div([
         Button("How to Play", "scoring_page"),
         '\n',
-        Button("Start Game!","index")
+        "Choose which color goes first:",
+        SelectBox("starting_color", ["Red", "Black"], "Red"),
+        '\n',
+        Button("Start Game", "start_game")
     ], text_align="left")
     return Page(
         state,
@@ -238,7 +249,10 @@ def turkish_droughts(state: State) -> Page:
     other_buttons = Div([
         Button("How to Play", "scoring_page"),
         '\n',
-        Button("Start Game!","index")
+        "Choose which color goes first:",
+        SelectBox("starting_color", ["Red", "Black"], "Red"),
+        '\n',
+        Button("Start Game", "start_game")
     ], text_align="left")
     return Page(
         state,
@@ -255,6 +269,7 @@ def create_string_board(state: State) -> str:
     str_board = '  A  B  C  D  E  F  G  H\n'
     for i in range(len(state.board)):
         str_board += str(i+1)
+        str_board += ' '
         for j in range(len(state.board[i])):
             piece = state.board[i][j]
             if piece != None:
@@ -263,7 +278,7 @@ def create_string_board(state: State) -> str:
                     letter = letter.upper()
                 str_board += ' ' + letter + ' '
             else:
-                str_board += ' ⬛ '
+                str_board += ' ■ '
         str_board += '\n'
     return str_board
 
